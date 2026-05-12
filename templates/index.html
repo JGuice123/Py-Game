@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 Questions Game</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <h1>20 Questions</h1>
+      <p class="subtitle">Play a person-based yes/no guessing game against the assistant.</p>
+    </section>
+
+    <section class="panel" id="setupPanel">
+      <h2>Start a new round</h2>
+      <label for="subjectInput">Secret subject (fictional or non-fictional person)</label>
+      <input id="subjectInput" type="text" placeholder="Enter a person, e.g. Iron Man" autocomplete="off" />
+      <button id="startBtn" class="primary">Start Game</button>
+      <p class="hint">Keep the subject hidden. The assistant will ask yes/no questions.</p>
+    </section>
+
+    <section class="panel hidden" id="gamePanel">
+      <div class="status-row">
+        <div>
+          <strong id="roundLabel">Round 1</strong>
+          <span id="scoreLabel">You 0 - Computer 0</span>
+        </div>
+        <button id="newRoundBtn" class="secondary">New Round</button>
+      </div>
+
+      <div class="game-card">
+        <div class="question-frame">
+          <div id="questionBox" class="question-box">Waiting for the first question...</div>
+          <div id="loader" class="loader hidden" aria-hidden="true"></div>
+        </div>
+        <div class="controls">
+          <button id="yesBtn" class="primary">Yes</button>
+          <button id="noBtn" class="primary">No</button>
+          <button id="quitBtn" class="secondary">Quit</button>
+        </div>
+      </div>
+
+      <div class="history-panel">
+        <h3>Round history</h3>
+        <ol id="historyList"></ol>
+      </div>
+
+      <div id="statusMessage" class="status-message"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
